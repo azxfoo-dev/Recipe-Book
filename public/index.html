@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Recipe Book</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍲</text></svg>" />
+</head>
+<body>
+  <header class="topbar">
+    <h1 class="logo">🍲 My Recipe Book</h1>
+    <nav class="tabs">
+      <button class="tab active" data-view="recipes">My Recipes</button>
+      <button class="tab" data-view="add">Add Recipe</button>
+      <button class="tab" data-view="import">Import from URL</button>
+      <button class="tab" data-view="ai">AI Kitchen</button>
+      <button class="tab" data-view="settings">Settings</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ MY RECIPES ============ -->
+    <section id="view-recipes" class="view active">
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Search recipes, ingredients, tags…" />
+        <button id="filter-favs" class="chip" title="Show favorites only">♥ Favorites</button>
+      </div>
+      <div id="tag-row" class="tag-row"></div>
+      <div id="recipe-grid" class="grid"></div>
+      <p id="empty-state" class="empty hidden">
+        Your book is empty. <strong>Add a recipe</strong>, <strong>import one from a URL</strong>,
+        or let the <strong>AI Kitchen</strong> invent one for you.
+      </p>
+    </section>
+
+    <!-- ============ ADD / EDIT RECIPE ============ -->
+    <section id="view-add" class="view">
+      <h2 id="add-title">Add a recipe</h2>
+      <form id="recipe-form" class="card form">
+        <div class="form-row photo-row">
+          <label class="photo-drop" id="photo-drop">
+            <img id="photo-preview" class="hidden" alt="" />
+            <span id="photo-hint">📷 Click to add a photo<br /><small>(optional)</small></span>
+            <input type="file" id="photo-input" accept="image/jpeg,image/png,image/webp,image/gif" hidden />
+          </label>
+          <div class="grow">
+            <label>Recipe name *
+              <input id="f-name" required placeholder="Grandma's lasagna" />
+            </label>
+            <div class="triple">
+              <label>Servings <input id="f-servings" placeholder="4 servings" /></label>
+              <label>Prep time <input id="f-prep" placeholder="20 min" /></label>
+              <label>Cook time <input id="f-cook" placeholder="45 min" /></label>
+            </div>
+            <label>Description
+              <input id="f-description" placeholder="A short, tasty description" />
+            </label>
+            <label>Tags <small>(comma separated)</small>
+              <input id="f-tags" placeholder="dinner, italian, comfort food" />
+            </label>
+          </div>
+        </div>
+
+        <div class="form-row two-col">
+          <label>Ingredients <small>(one per line)</small>
+            <textarea id="f-ingredients" rows="10" placeholder="1 lb ground beef&#10;2 cups tomato sauce&#10;9 lasagna noodles"></textarea>
+          </label>
+          <label>Steps <small>(one per line)</small>
+            <textarea id="f-steps" rows="10" placeholder="Brown the beef in a large pan.&#10;Layer noodles, sauce, and cheese.&#10;Bake at 375°F for 45 minutes."></textarea>
+          </label>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" id="btn-ai-complete" class="btn secondary">
+            ✨ Write it for me <small>(AI — just needs a name, ingredients help)</small>
+          </button>
+          <span class="spacer"></span>
+          <button type="button" id="btn-cancel-edit" class="btn ghost hidden">Cancel</button>
+          <button type="submit" class="btn primary">Save recipe</button>
+        </div>
+        <p id="add-status" class="status"></p>
+      </form>
+    </section>
+
+    <!-- ============ IMPORT FROM URL ============ -->
+    <section id="view-import" class="view">
+      <h2>Import a recipe from the web</h2>
+      <p class="lede">Paste a link to any recipe page. The importer reads the page's recipe data —
+        and if the site doesn't publish any, the AI reads the page for you.</p>
+      <form id="import-form" class="card form">
+        <div class="inline-form">
+          <input id="import-url" type="url" required placeholder="https://www.example.com/best-chocolate-chip-cookies/" />
+          <button type="submit" class="btn primary" id="btn-import">Import</button>
+        </div>
+        <p id="import-status" class="status"></p>
+      </form>
+      <div id="import-preview"></div>
+    </section>
+
+    <!-- ============ AI KITCHEN ============ -->
+    <section id="view-ai" class="view">
+      <h2>AI Kitchen — make your own recipe</h2>
+      <p class="lede">Tell the chef what's in your fridge and what you're in the mood for,
+        and it will invent a recipe just for you.</p>
+      <form id="ai-form" class="card form">
+        <label>What ingredients do you have?
+          <textarea id="ai-ingredients" rows="4" placeholder="chicken thighs, half a lemon, rice, spinach, feta…"></textarea>
+        </label>
+        <label>Ideas, cravings, or constraints <small>(optional)</small>
+          <textarea id="ai-ideas" rows="3" placeholder="something cozy for a rainy night, 30 minutes max, not too spicy…"></textarea>
+        </label>
+        <div class="form-actions">
+          <button type="submit" class="btn primary" id="btn-ai-create">👩‍🍳 Invent my recipe</button>
+        </div>
+        <p id="ai-status" class="status"></p>
+      </form>
+      <div id="ai-preview"></div>
+    </section>
+
+    <!-- ============ SETTINGS ============ -->
+    <section id="view-settings" class="view">
+      <h2>Settings</h2>
+      <form id="settings-form" class="card form">
+        <p class="lede">AI features (recipe writing, AI Kitchen, and AI page reading) use the
+          Claude API. Paste your Anthropic API key — it is stored only on this server, in
+          <code>data/settings.json</code>.</p>
+        <label>Anthropic API key
+          <input id="f-apikey" type="password" placeholder="sk-ant-…" autocomplete="off" />
+        </label>
+        <p id="key-status" class="status"></p>
+        <div class="form-actions">
+          <button type="submit" class="btn primary">Save key</button>
+        </div>
+        <p class="lede small">Don't have a key? Create one at
+          <a href="https://platform.claude.com/" target="_blank" rel="noopener">platform.claude.com</a>.
+          The app uses the <code>claude-opus-4-8</code> model.</p>
+      </form>
+    </section>
+  </main>
+
+  <!-- ============ RECIPE DETAIL MODAL ============ -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-card" id="modal-card"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
