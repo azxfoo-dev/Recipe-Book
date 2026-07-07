@@ -1,7 +1,9 @@
 # 🍲 My Recipe Book
 
-An interactive recipe book web app. Collect recipes as beautiful cards, import them from
-any recipe website, and let an AI chef write recipes for you.
+An interactive recipe book that runs entirely in your browser — straight from GitHub
+Pages, nothing to download or install.
+
+**Open it here → `https://azxfoo-dev.github.io/Recipe-Book/`**
 
 ## Features
 
@@ -16,31 +18,34 @@ any recipe website, and let an AI chef write recipes for you.
   doesn't have any, the AI reads the page text instead.
 - **AI Kitchen — Make Your Own Recipe** — tell the AI what ingredients you have and what
   you're craving, and it invents a recipe you can save straight into your book.
-- **Settings** — paste your Anthropic API key to turn on the AI features.
+- **Settings** — paste your Anthropic API key to turn on the AI features, and export or
+  import your whole book as a JSON backup.
 
-## Getting started
+## Enabling the AI features
 
-```bash
-npm install
-npm start
-```
+The AI features call the Claude API (`claude-opus-4-8`) directly from your browser. Get
+an API key from [platform.claude.com](https://platform.claude.com/), then paste it into
+the **Settings** tab. The key is stored only in your browser's local storage and is sent
+only to Anthropic.
 
-Then open **http://localhost:3000**.
-
-### Enabling the AI features
-
-The AI features use the Claude API (`claude-opus-4-8`). Get an API key from
-[platform.claude.com](https://platform.claude.com/), then paste it into the **Settings**
-tab. Alternatively, set the `ANTHROPIC_API_KEY` environment variable before starting the
-server.
-
-Everything else (adding, importing via structured data, browsing) works with no key.
+Everything else (adding, importing, browsing) works with no key.
 
 ## Where your data lives
 
-- Recipes: `data/recipes.json`
-- Settings (API key): `data/settings.json`
-- Uploaded photos: `uploads/`
+Recipes, photos, and your API key are stored in your browser (localStorage) on the device
+you use — there is no server. Use **Settings → Export book** to back up your recipes or
+move them to another device.
 
-All local to the server — nothing is sent anywhere except recipe pages you import and the
-Claude API for AI features.
+## Running locally (optional)
+
+It's a static site, so any web server works:
+
+```bash
+python3 -m http.server 8000
+# then open http://localhost:8000
+```
+
+## Deployment
+
+Pushes to this repository deploy automatically to GitHub Pages via
+`.github/workflows/pages.yml`.

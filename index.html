@@ -123,19 +123,32 @@
       <h2>Settings</h2>
       <form id="settings-form" class="card form">
         <p class="lede">AI features (recipe writing, AI Kitchen, and AI page reading) use the
-          Claude API. Paste your Anthropic API key — it is stored only on this server, in
-          <code>data/settings.json</code>.</p>
+          Claude API. Paste your Anthropic API key — it is stored <strong>only in this
+          browser</strong> and sent only to Anthropic.</p>
         <label>Anthropic API key
           <input id="f-apikey" type="password" placeholder="sk-ant-…" autocomplete="off" />
         </label>
         <p id="key-status" class="status"></p>
         <div class="form-actions">
           <button type="submit" class="btn primary">Save key</button>
+          <button type="button" id="btn-clear-key" class="btn ghost">Remove key</button>
         </div>
         <p class="lede small">Don't have a key? Create one at
           <a href="https://platform.claude.com/" target="_blank" rel="noopener">platform.claude.com</a>.
           The app uses the <code>claude-opus-4-8</code> model.</p>
       </form>
+
+      <div class="card form" style="margin-top:18px">
+        <h3 style="margin-top:0">Your recipe book</h3>
+        <p class="lede">Recipes live in this browser. Use export to back them up or move them
+          to another device.</p>
+        <div class="form-actions">
+          <button type="button" id="btn-export" class="btn secondary">⬇️ Export book (JSON)</button>
+          <button type="button" id="btn-import-book" class="btn ghost">⬆️ Import book</button>
+          <input type="file" id="book-file" accept="application/json" hidden />
+        </div>
+        <p id="book-status" class="status"></p>
+      </div>
     </section>
   </main>
 
@@ -144,6 +157,8 @@
     <div class="modal-card" id="modal-card"></div>
   </div>
 
+  <script src="jsonld.js"></script>
+  <script src="ai.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
