@@ -23,10 +23,15 @@ Pages, nothing to download or install.
 
 ## Enabling the AI features
 
-The AI features call the Claude API (`claude-opus-4-8`) directly from your browser. Get
-an API key from [platform.claude.com](https://platform.claude.com/), then paste it into
-the **Settings** tab. The key is stored only in your browser's local storage and is sent
-only to Anthropic.
+The AI features call an AI provider directly from your browser. Pick a provider in the
+**Settings** tab and paste its API key — the key is stored only in your browser's local
+storage and sent only to that provider.
+
+| Provider | Cost | Get a key |
+|---|---|---|
+| **Google Gemini** (default) | **Free** | [aistudio.google.com/apikey](https://aistudio.google.com/apikey) |
+| Mistral | Free tier | [console.mistral.ai](https://console.mistral.ai/) |
+| Anthropic Claude | Paid | [platform.claude.com](https://platform.claude.com/) |
 
 Everything else (adding, importing, browsing) works with no key.
 
