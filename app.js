@@ -538,42 +538,25 @@ $('#ai-form').addEventListener('submit', async (e) => {
 
 /* ---------- settings ---------- */
 
-function refreshKeyStatus() {
+function refreshProviderStatus() {
   const provider = RecipeAI.getProvider();
   const info = RecipeAI.PROVIDERS[provider];
-  const key = RecipeAI.getApiKey();
   $('#f-provider').value = provider;
-  $('#key-label').textContent = `${info.label.replace(/ \(.*\)/, '')} API key`;
-  $('#f-apikey').placeholder = info.keyHint;
-  $('#key-help').innerHTML =
-    `Get a ${provider === 'gemini' ? 'free ' : ''}key at ` +
-    `<a href="${info.keyUrl}" target="_blank" rel="noopener">${info.keyUrl.replace('https://', '').replace(/\/$/, '')}</a>. ` +
-    `The app uses the <code>${info.model}</code> model.`;
   setStatus(
     $('#key-status'),
-    key
-      ? `✓ ${info.label} key saved in this browser (${key.slice(0, 6)}…${key.slice(-4)}) — AI features are on.`
-      : `No ${info.label} key yet — AI features are off until you add one.`,
-    key ? 'ok' : ''
+    `Using ${info.label} as your AI provider. Features are powered by shared API keys.`,
+    'ok'
   );
 }
 
 $('#f-provider').addEventListener('change', () => {
   RecipeAI.setProvider($('#f-provider').value);
-  refreshKeyStatus();
+  refreshProviderStatus();
 });
 
-$('#settings-form').addEventListener('submit', (e) => {
-  e.preventDefault();
-  const key = $('#f-apikey').value.trim();
-  if (key) RecipeAI.setApiKey(key);
-  $('#f-apikey').value = '';
-  refreshKeyStatus();
-});
-
-$('#btn-clear-key').addEventListener('click', () => {
-  RecipeAI.setApiKey('');
-  refreshKeyStatus();
+$('#btn-save-provider').addEventListener('click', () => {
+  RecipeAI.setProvider($('#f-provider').value);
+  refreshProviderStatus();
 });
 
 /* ---------- backup / restore ---------- */
@@ -627,4 +610,4 @@ $('#book-file').addEventListener('change', () => {
 
 loadBook();
 renderGrid();
-refreshKeyStatus();
+refreshProviderStatus();

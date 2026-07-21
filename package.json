@@ -1,0 +1,16 @@
+{
+  "name": "recipe-book",
+  "version": "1.0.0",
+  "description": "A web app for managing recipes with AI-powered features",
+  "type": "module",
+  "scripts": {
+    "dev": "npx serve .",
+    "start": "npx serve ."
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": ["recipes", "cooking", "ai"],
+  "author": "",
+  "license": "MIT"
+}
